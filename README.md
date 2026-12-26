@@ -23,10 +23,10 @@ secret**, isi JSON satu baris:
 
 | Secret | Isi |
 |---|---|
-| `WG_CONF` | `{"private_key": "...", "client_ip": "...", "server_pubkey": "...", "server_endpoint": "ip:port"}` |
+| `WG_CONFIG` | `{"private_key": "...", "client_ip": "...", "server_pubkey": "...", "server_endpoint": "ip:port"}` |
 
 Peer WireGuard itu sendiri harus didaftarkan dulu di sisi server/hub Anda
-(di luar repo ini) sebelum `WG_CONF` bisa diisi — skrip setup di sisi
+(di luar repo ini) sebelum `WG_CONFIG` bisa diisi — skrip setup di sisi
 server mencetak JSON ini siap salin-tempel.
 
 ## Arsitektur
