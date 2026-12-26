@@ -17,18 +17,17 @@ Atau buka langsung: `https://githubtocolab.com/warungbudina-digital/blender-mcp-
 
 Notebook ini **tidak berisi detail jaringan apa pun** (bukan WG key/IP/endpoint
 siapa pun) — semua dibaca dari **Colab Secrets** milik Anda sendiri saat
-runtime, supaya repo ini aman tetap publik. Siapkan 4 secret berikut (ikon
-kunci di sidebar kiri Colab) sebelum menjalankan sel-sel jaringan:
+runtime, supaya repo ini aman tetap publik. Karena Colab Secrets tier gratis
+membatasi jumlah slot (sering cuma 2), ke-4 nilai digabung jadi **satu
+secret**, isi JSON satu baris:
 
 | Secret | Isi |
 |---|---|
-| `WG_PRIVATE_KEY` | Private key WireGuard peer khusus notebook ini |
-| `WG_CLIENT_IP` | IP tunnel yang di-assign ke peer ini |
-| `WG_SERVER_PUBKEY` | Public key WireGuard server/hub tujuan |
-| `WG_SERVER_ENDPOINT` | `ip:port` endpoint publik server/hub |
+| `WG_CONFIG` | `{"private_key": "...", "client_ip": "...", "server_pubkey": "...", "server_endpoint": "ip:port"}` |
 
 Peer WireGuard itu sendiri harus didaftarkan dulu di sisi server/hub Anda
-(di luar repo ini) sebelum keempat secret di atas bisa diisi.
+(di luar repo ini) sebelum `WG_CONFIG` bisa diisi — skrip setup di sisi
+server mencetak JSON ini siap salin-tempel.
 
 ## Arsitektur
 
